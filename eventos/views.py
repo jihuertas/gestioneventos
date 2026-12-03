@@ -1,5 +1,6 @@
 from django.shortcuts import render, redirect
 from .models import Evento
+from .forms import EventoForm
 
 # Create your views here.
 def listaeventos(request):
@@ -14,19 +15,27 @@ def listaeventos(request):
 
 def nuevoevento(request):
 
-    mensaje =''
+    formulario = EventoForm()
 
-    if request.method == 'POST':
-        nombre = request.POST.get('nombre', '')
-        direccion = request.POST.get('direccion','')
-        aforo = request.POST.get('aforo','')
+    return render(request, 'eventos/nuevo_evento.html', {'formulario':formulario})
 
-        evento = Evento.objects.create(nombre=nombre,direccion=direccion,aforo=aforo)
 
-        mensaje = f"Evento {evento} insertado correctamente en la base de datos"
-        return redirect('listaeventos')
 
-    return render(request,'eventos/nuevo_evento.html', {'mensaje': mensaje})
+
+
+    # mensaje =''
+
+    # if request.method == 'POST':
+    #     nombre = request.POST.get('nombre', '')
+    #     direccion = request.POST.get('direccion','')
+    #     aforo = request.POST.get('aforo','')
+
+    #     evento = Evento.objects.create(nombre=nombre,direccion=direccion,aforo=aforo)
+
+    #     mensaje = f"Evento {evento} insertado correctamente en la base de datos"
+    #     return redirect('listaeventos')
+
+    # return render(request,'eventos/nuevo_evento.html', {'mensaje': mensaje})
     
         
 
