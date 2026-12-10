@@ -10,7 +10,7 @@
 </form>
 <ul>
     {% for evento in eventos %}
-        <li>{{evento.nombre}}</li>
+        <li><a href="{% url 'editarevento' pk=evento.pk %}">{{evento.nombre}}</a> </li>
     {% endfor%}
 </ul>
 <a href="{% url 'nuevoevento' %}" target="_blank" rel="noopener noreferrer">Nuevo Evento</a>

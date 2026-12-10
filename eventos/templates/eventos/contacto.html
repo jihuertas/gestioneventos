@@ -1,0 +1,18 @@
+{% extends 'eventos/base.html' %}
+
+{% block contenido %}
+<h1>Contacto</h1>
+<form action="" method="post">
+    {% csrf_token %}
+    
+   {{formulario.as_p}}
+    
+
+    <button type="submit">Enviar</button>
+
+</form>
+{{mensaje}}
+
+<a href="{% url 'listaeventos' %}" target="_blank" rel="noopener noreferrer">Cancelar</a>
+
+{% endblock %}
