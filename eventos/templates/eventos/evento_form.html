@@ -22,6 +22,11 @@
 </form>
 {{mensaje}}
 
+{% if action == 'edit' %}
+<a href="{% url 'eliminarevento' pk=formulario.instance.pk %}" class="btn">Eliminar</a>
+{% endif %}
+
+
 <a href="{% url 'listaeventos' %}" target="_blank" rel="noopener noreferrer">Cancelar</a>
 
 {% endblock %}
