@@ -15,6 +15,11 @@ def listaeventos(request):
 
     return render(request,'eventos/lista_eventos.html',{'eventos':eventos, 'nombre':nombre})
 
+def detalleevento(request, pk):
+    evento = get_object_or_404(Evento, pk=pk)
+    formulario = EventoForm(instance=evento)
+    return render(request,'eventos/evento_form.html',{'formulario':formulario, 'action':'detail'})
+
 def nuevoevento(request):
 
     if request.method == 'POST':
@@ -48,6 +53,18 @@ def editarevento(request, pk):
         formulario = EventoForm(instance=evento)
 
     return render(request,'eventos/evento_form.html', {'formulario':formulario, 'action':'edit'})
+
+
+def eliminarevento(request, pk):
+    evento = get_object_or_404(Evento, pk=pk)
+
+    if request.method == 'POST':
+        evento.delete()
+        messages.success(request, "Evento eliminado correctamente")
+        return redirect('listaeventos')
+
+    return render(request,'eventos/eliminar_evento.html', {'evento':evento})
+
 
 def contacto(request):
 

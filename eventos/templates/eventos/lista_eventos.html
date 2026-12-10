@@ -9,8 +9,11 @@
     <button type="submit">Filtrar</button>
 </form>
 <ul>
-    {% for evento in eventos %}
-        <li><a href="{% url 'editarevento' pk=evento.pk %}">{{evento.nombre}}</a> </li>
+    {% for evento in eventos %}     
+
+
+
+        <li><a href="{% url 'detalleevento' pk=evento.pk %}">{{evento.nombre}}</a> </li>
     {% endfor%}
 </ul>
 <a href="{% url 'nuevoevento' %}" target="_blank" rel="noopener noreferrer">Nuevo Evento</a>
